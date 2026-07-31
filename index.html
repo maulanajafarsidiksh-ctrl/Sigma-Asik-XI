@@ -38,6 +38,466 @@
             border-radius: 16px;
             box-shadow: 0 4px 24px rgba(0,0,0,0.08);
         }
+        h1 { text-align: center; color: #0d47a1; font-size: 1.6rem; }
+        h2 { text-align: center; color: #555; font-size: 1rem; font-weight: 500; margin-bottom: 10px; }
+        h3 { font-size: 1.1rem; color: #222; margin-bottom: 6px; }
+        h4 { margin: 2px 0 6px; font-size: 0.95rem; }
+        .hidden { display: none !important; }
+        .home-buttons { display: flex; flex-direction: column; gap: 15px; margin: 20px 0; align-items: center; }
+        .home-btn {
+            width: 100%; max-width: 320px; padding: 18px; border-radius: 16px;
+            font-weight: 700; font-size: 1.1rem; border: none; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15); color: white;
+        }
+        .btn-materi { background: #0d47a1; }
+        .btn-materi:active { background: #0a3a7a; }
+        .btn-latihan { background: #e65100; }
+        .btn-latihan:active { background: #bf360c; }
+        .materi-content { text-align: left; padding: 10px; line-height: 1.7; }
+        .materi-content p { margin-bottom: 12px; }
+        .materi-content ul { padding-left: 20px; margin-bottom: 12px; }
+        .materi-content ul li { margin-bottom: 6px; }
+        .example-box {
+            background: #f1f8e9; border-left: 4px solid #4caf50;
+            padding: 10px; border-radius: 6px; margin: 10px 0;
+        }
+        .formula { font-family: 'Courier New', monospace; font-weight: 700; color: #0d47a1; font-size: 1.1rem; }
+        .btn-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 15px; }
+        button {
+            padding: 10px 18px; border-radius: 25px; font-weight: 600; font-size: 0.9rem;
+            border: none; cursor: pointer; transition: 0.2s; display: inline-flex;
+            align-items: center; gap: 6px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            touch-action: manipulation; user-select: none;
+        }
+        button:active { transform: scale(0.96); }
+        .btn-primary { background: #1565c0; color: white; }
+        .btn-primary:active { background: #0d47a1; }
+        .btn-outline { background: white; color: #1565c0; border: 2px solid #1565c0; }
+        .btn-outline:active { background: #e3f2fd; }
+        .btn-flag { background: white; color: #c62828; border: 2px solid #ef9a9a; }
+        .btn-flag.active { background: #c62828; color: white; }
+        .btn-finish { background: #e65100; color: white; font-weight: 700; animation: gentleGlow 1.5s infinite; }
+        @keyframes gentleGlow { 0%,100%{box-shadow:0 0 8px rgba(230,81,0,0.4)}50%{box-shadow:0 0 20px rgba(230,81,0,0.7)} }
+        .timer-wrap { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 8px; }
+        .timer { font-size: 24px; font-weight: 700; color: #d84315; font-family: 'Courier New', monospace; }
+        .timer.warning { color: #e65100; animation: pulse 0.8s infinite; }
+        .timer.danger { color: #b71c1c; animation: pulse 0.4s infinite; }
+        @keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.4} }
+        .progress-wrap { margin-bottom: 8px; }
+        .progress-label { display: flex; justify-content: space-between; font-size: 0.7rem; color: #777; }
+        .progress { width: 100%; background: #ddd; border-radius: 20px; height: 10px; overflow: hidden; }
+        .bar { height: 100%; background: #43a047; width: 0%; transition: width 0.4s; border-radius: 20px; }
+        .numgrid { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; margin: 8px 0; padding: 6px; background: #f4f6f9; border-radius: 10px; }
+        .num {
+            width: 30px; height: 30px; border-radius: 50%; background: #bdbdbd;
+            color: white; font-weight: 700; font-size: 0.7rem; display: flex;
+            align-items: center; justify-content: center; cursor: pointer;
+            border: 2px solid transparent; transition: 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .num.answered { background: #4caf50; border-color: #2e7d32; }
+        .num.current { background: #ff9800 !important; transform: scale(1.2); border-color: #e65100 !important; z-index: 2; }
+        .num.flagged { background: #f44336 !important; animation: subtlePulse 1.2s infinite; }
+        @keyframes subtlePulse { 0%,100%{box-shadow:0 0 0 0 rgba(244,67,54,0.5)}50%{box-shadow:0 0 0 6px rgba(244,67,54,0)} }
+        .question { padding: 10px 12px; background: #f9fafb; border-radius: 10px; border: 1px solid #e0e4ea; margin-top: 6px; }
+        #qtext { font-size: 1rem; font-weight: 600; margin-bottom: 8px; }
+        .option {
+            display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+            margin: 5px 0; border-radius: 8px; background: white; cursor: pointer;
+            border: 2px solid #ddd; transition: 0.15s; font-size: 0.9rem; font-weight: 500;
+            touch-action: manipulation;
+        }
+        .option:active { background: #e8f0fe; border-color: #90caf9; }
+        .option.correct-choice { background: #c8e6c9 !important; border-color: #2e7d32 !important; font-weight: 700; }
+        .option.wrong-choice { background: #ffcdd2 !important; border-color: #c62828 !important; font-weight: 700; }
+        .option.show-correct { border-color: #2e7d32 !important; background: #e8f5e9 !important; }
+        .option.disabled { pointer-events: none; opacity: 0.9; }
+        .option input[type="radio"] { accent-color: #1565c0; width: 16px; height: 16px; pointer-events: none; }
+        .form-group { margin: 10px auto; max-width: 350px; text-align: left; }
+        .form-group label { font-weight: 600; display: block; margin-bottom: 2px; font-size: 0.9rem; }
+        .form-group input {
+            width: 100%; padding: 10px 12px; border: 2px solid #ccc;
+            border-radius: 8px; font-size: 1rem; outline: none;
+        }
+        .form-group input:focus { border-color: #1565c0; box-shadow: 0 0 0 3px rgba(21,101,192,0.15); }
+        .review { padding: 10px; border-radius: 10px; margin-bottom: 6px; background: #fafbfc; border: 1px solid #eee; }
+        .correct { color: #2e7d32; font-weight: 700; }
+        .wrong { color: #c62828; font-weight: 700; }
+        .score-circle {
+            width: 80px; height: 80px; border-radius: 50%; background: #e8f5e9;
+            display: flex; align-items: center; justify-content: center;
+            margin: 8px auto; font-size: 1.6rem; font-weight: 800; color: #2e7d32;
+        }
+        .score-circle.low { background: #ffebee; color: #c62828; }
+        .student-info {
+            text-align: center; background: #f1f8e9; padding: 6px;
+            border-radius: 8px; font-weight: 600; color: #2e7d32; margin: 6px 0; font-size: 0.9rem;
+        }
+        .review-question { background: white; padding: 6px; border-radius: 6px; margin: 4px 0; border-left: 4px solid #1565c0; font-size: 0.85rem; }
+        @media (max-width: 500px) {
+            .card { padding: 15px 10px; }
+            h1 { font-size: 1.4rem; }
+            .home-btn { font-size: 1rem; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <!-- HOME -->
+    <div id="home">
+        <h1>📐 Notasi Sigma (Σ)</h1>
+        <h2>MAS Sulamul Falah Pojan | Kelas XI</h2>
+        <p style="text-align:center;margin-bottom:10px;">Pilih sesi untuk memulai:</p>
+        <div class="home-buttons">
+            <button class="home-btn btn-materi" onclick="showMateri()">📖 Materi Notasi Sigma</button>
+            <button class="home-btn btn-latihan" onclick="showQuizStart()">📝 Latihan Soal (Kuis)</button>
+        </div>
+    </div>
+
+    <!-- MATERI -->
+    <div id="materi" class="hidden">
+        <h2>📖 Materi Notasi Sigma</h2>
+        <div class="materi-content">
+            <p><strong>Notasi sigma (Σ)</strong> adalah simbol untuk menyingkat penjumlahan berurutan.</p>
+            <p><span class="formula">Σ<sub>i=1</sub><sup>n</sup> a<sub>i</sub></span> berarti <em>jumlah dari a<sub>i</sub> untuk i=1 sampai n</em>.</p>
+            <div class="example-box"><strong>✏️ Contoh 1:</strong><br>Σ<sub>i=1</sub><sup>5</sup> i = 1+2+3+4+5 = <b>15</b></div>
+            <div class="example-box"><strong>✏️ Contoh 2:</strong><br>Σ<sub>k=1</sub><sup>4</sup> (2k) = 2+4+6+8 = <b>20</b></div>
+            <p><strong>📌 Sifat-sifat:</strong></p>
+            <ul>
+                <li>Σ c = n·c</li>
+                <li>Σ c·a<sub>i</sub> = c·Σ a<sub>i</sub></li>
+                <li>Σ (a<sub>i</sub>+b<sub>i</sub>) = Σ a<sub>i</sub> + Σ b<sub>i</sub></li>
+            </ul>
+        </div>
+        <div class="btn-row">
+            <button class="btn-outline" onclick="goHome()">🏠 Menu Utama</button>
+            <button class="btn-primary" onclick="showQuizStart()">Lanjut ke Latihan 📝</button>
+        </div>
+    </div>
+
+    <!-- QUIZ START (FORM) -->
+    <div id="quizStart" class="hidden">
+        <h2>📝 Latihan Soal</h2>
+        <p style="text-align:center;font-size:0.9rem;">10 Soal • 30 Menit • KKM 70</p>
+        <div class="form-group">
+            <label>👤 Nama Lengkap</label>
+            <input type="text" id="studentName" placeholder="Masukkan nama kamu" autocomplete="off">
+        </div>
+        <div class="form-group">
+            <label>🏫 Kelas</label>
+            <input type="text" id="studentClass" placeholder="Contoh: XI IPA 1" autocomplete="off">
+        </div>
+        <div class="btn-row">
+            <button class="btn-outline" onclick="goHome()">🏠 Menu</button>
+            <button class="btn-primary" onclick="validateAndStart()">🚀 Mulai Kuis</button>
+        </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quiz" class="hidden">
+        <div class="timer-wrap"><span class="timer" id="timer">30:00</span></div>
+        <div class="progress-wrap">
+            <div class="progress-label"><span>Progres</span><span id="progressText">0/10</span></div>
+            <div class="progress"><div class="bar" id="bar"></div></div>
+        </div>
+        <p id="qinfo" style="text-align:center;font-weight:600;"></p>
+        <div class="numgrid" id="numgrid"></div>
+        <div class="question">
+            <h3 id="qtext"></h3>
+            <div id="options"></div>
+        </div>
+        <div class="btn-row">
+            <button class="btn-outline" onclick="prevQ()">◀ Sebelumnya</button>
+            <button class="btn-flag" id="flagBtn" onclick="toggleFlag()">🚩 Tandai</button>
+            <button class="btn-outline" onclick="nextQ()">Selanjutnya ▶</button>
+        </div>
+        <div class="btn-row">
+            <button class="btn-finish hidden" id="finishBtn" onclick="confirmSubmit()">📝 Kumpulkan & Lihat Skor</button>
+        </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" class="hidden"></div>
+</div>
+
+<script>
+    // ⚠️ URL SUDAH DIISI DENGAN APPS SCRIPT KAMU
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHCJhe5LUCndk_2r9NzjVh9-k3qd25Zo9Txq_iovJEdAuqACSbM6_8IiemcPxfV-kfxQ/exec';
+
+    const questions = [
+        { q: 'Nilai dari <b>Σ<sub>i=1</sub><sup>5</sup> i</b> adalah...', o: ['10','15','20','25'], a: '15', e: '1+2+3+4+5 = <b>15</b>' },
+        { q: 'Nilai dari <b>Σ<sub>k=1</sub><sup>4</sup> 2k</b> adalah...', o: ['15','20','24','18'], a: '20', e: '2+4+6+8 = <b>20</b>' },
+        { q: 'Bentuk sigma dari <b>1+2+3+4+5+6</b> adalah...', o: ['Σ<sub>i=1</sub><sup>5</sup> i','Σ<sub>i=1</sub><sup>6</sup> i','Σ<sub>i=1</sub><sup>7</sup> i','Σ<sub>i=0</sub><sup>6</sup> i'], a: 'Σ<sub>i=1</sub><sup>6</sup> i', e: 'Batas bawah 1, atas 6' },
+        { q: 'Nilai dari <b>Σ<sub>n=1</sub><sup>3</sup> (n+2)</b> adalah...', o: ['9','12','15','18'], a: '12', e: '3+4+5 = <b>12</b>' },
+        { q: 'Nilai dari <b>Σ<sub>k=1</sub><sup>5</sup> k²</b> adalah...', o: ['45','55','50','60'], a: '55', e: '1+4+9+16+25 = <b>55</b>' },
+        { q: 'Nilai dari <b>Σ<sub>i=1</sub><sup>7</sup> i</b> adalah...', o: ['21','28','35','30'], a: '28', e: '1+2+...+7 = <b>28</b>' },
+        { q: 'Nilai dari <b>Σ<sub>k=1</sub><sup>5</sup> 3k</b> adalah...', o: ['30','45','60','75'], a: '45', e: '3+6+9+12+15 = <b>45</b>' },
+        { q: 'Nilai dari <b>Σ<sub>n=1</sub><sup>4</sup> (2n+1)</b> adalah...', o: ['20','24','18','16'], a: '24', e: '3+5+7+9 = <b>24</b>' },
+        { q: 'Jika Σk=21 maka Σ2k?', o: ['42','21','36','48'], a: '42', e: '2×21 = <b>42</b>' },
+        { q: 'Total Rp1000 s.d Rp5000?', o: ['Rp10.000','Rp15.000','Rp20.000','Rp25.000'], a: 'Rp15.000', e: 'Rp1.000+...+Rp5.000 = <b>Rp15.000</b>' }
+    ];
+
+    let current = 0;
+    let answers = new Array(10).fill(null);
+    let flagged = new Array(10).fill(false);
+    let time = 1800;
+    let interval = null;
+    let quizFinished = false;
+    let studentName = '', studentClass = '';
+    let lockOptions = false;
+
+    function hideAll() {
+        document.getElementById('home').classList.add('hidden');
+        document.getElementById('materi').classList.add('hidden');
+        document.getElementById('quizStart').classList.add('hidden');
+        document.getElementById('quiz').classList.add('hidden');
+        document.getElementById('result').classList.add('hidden');
+    }
+
+    function goHome() {
+        hideAll();
+        document.getElementById('home').classList.remove('hidden');
+        if (interval) clearInterval(interval);
+        quizFinished = true;
+    }
+
+    function showMateri() {
+        hideAll();
+        document.getElementById('materi').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showQuizStart() {
+        hideAll();
+        document.getElementById('quizStart').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function validateAndStart() {
+        const name = document.getElementById('studentName').value.trim();
+        const kelas = document.getElementById('studentClass').value.trim();
+        if (!name || !kelas) {
+            alert('⚠️ Harap isi Nama dan Kelas terlebih dahulu!');
+            return;
+        }
+        studentName = name;
+        studentClass = kelas;
+        startQuiz();
+    }
+
+    function startQuiz() {
+        hideAll();
+        document.getElementById('quiz').classList.remove('hidden');
+        current = 0;
+        answers = new Array(10).fill(null);
+        flagged = new Array(10).fill(false);
+        time = 1800;
+        quizFinished = false;
+        lockOptions = false;
+        if (interval) clearInterval(interval);
+        interval = setInterval(tick, 1000);
+        updateTimerDisplay();
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function tick() {
+        if (quizFinished) { clearInterval(interval); return; }
+        time--;
+        updateTimerDisplay();
+        if (time <= 0) {
+            clearInterval(interval);
+            alert('⏰ Waktu habis!');
+            submitQuiz();
+        }
+    }
+
+    function updateTimerDisplay() {
+        const m = Math.floor(time / 60);
+        const s = time % 60;
+        const el = document.getElementById('timer');
+        if (!el) return;
+        el.innerText = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        el.classList.remove('warning', 'danger');
+        if (time <= 60) el.classList.add('danger');
+        else if (time <= 300) el.classList.add('warning');
+    }
+
+    function render() {
+        lockOptions = false;
+        document.getElementById('qinfo').innerText = '📝 Soal ' + (current + 1) + ' dari 10';
+        const answered = answers.filter(a => a !== null).length;
+        document.getElementById('bar').style.width = (answered * 10) + '%';
+        document.getElementById('progressText').innerText = answered + '/10';
+        document.getElementById('qtext').innerHTML = questions[current].q;
+
+        let optHTML = '';
+        const labels = ['A','B','C','D'];
+        questions[current].o.forEach((v, idx) => {
+            optHTML += `
+            <label class="option" data-value="${v}">
+                <input type="radio" name="opt" value="${v}">
+                <span><b>${labels[idx]}.</b> ${v}</span>
+            </label>`;
+        });
+        document.getElementById('options').innerHTML = optHTML;
+
+        document.querySelectorAll('.option').forEach(opt => {
+            opt.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (lockOptions || quizFinished) return;
+                const val = this.dataset.value;
+                this.querySelector('input').checked = true;
+                processAnswer(val);
+            });
+        });
+
+        let gridHTML = '';
+        for (let i = 0; i < 10; i++) {
+            let cls = '';
+            if (i === current) cls += 'current ';
+            if (answers[i] !== null) cls += 'answered ';
+            if (flagged[i]) cls += 'flagged ';
+            gridHTML += `<div class="num ${cls.trim()}" onclick="goToQuestion(${i})">${i+1}</div>`;
+        }
+        document.getElementById('numgrid').innerHTML = gridHTML;
+
+        document.getElementById('prevBtn').disabled = current === 0;
+        document.getElementById('nextBtn').disabled = current === 9;
+        const finishBtn = document.getElementById('finishBtn');
+        finishBtn.classList.remove('hidden');
+        finishBtn.style.animation = (current === 9 && answers[9] !== null) ? 'gentleGlow 1.5s infinite' : 'none';
+        document.getElementById('flagBtn').classList.toggle('active', flagged[current]);
+        document.getElementById('flagBtn').innerHTML = flagged[current] ? '🚩 Ditandai' : '🚩 Tandai';
+    }
+
+    function processAnswer(selectedValue) {
+        if (lockOptions) return;
+        lockOptions = true;
+        const correctAns = questions[current].a;
+        const isCorrect = (selectedValue === correctAns);
+        answers[current] = selectedValue;
+
+        const options = document.querySelectorAll('.option');
+        options.forEach(opt => {
+            opt.classList.add('disabled');
+            if (opt.dataset.value === selectedValue) {
+                opt.classList.add(isCorrect ? 'correct-choice' : 'wrong-choice');
+            }
+            if (!isCorrect && opt.dataset.value === correctAns) {
+                opt.classList.add('show-correct');
+            }
+        });
+
+        updateGridOnly();
+        updateProgressOnly();
+
+        if (current === 9) {
+            setTimeout(() => { if (!quizFinished) submitQuiz(); }, 1500);
+        } else {
+            setTimeout(() => {
+                if (!quizFinished) { current++; render(); }
+            }, 1200);
+        }
+    }
+
+    function updateGridOnly() {
+        const nums = document.querySelectorAll('.numgrid .num');
+        nums.forEach((el, i) => {
+            let cls = '';
+            if (i === current) cls += 'current ';
+            if (answers[i] !== null) cls += 'answered ';
+            if (flagged[i]) cls += 'flagged ';
+            el.className = 'num ' + cls.trim();
+        });
+    }
+
+    function updateProgressOnly() {
+        const answered = answers.filter(a => a !== null).length;
+        document.getElementById('bar').style.width = (answered * 10) + '%';
+        document.getElementById('progressText').innerText = answered + '/10';
+    }
+
+    function goToQuestion(index) {
+        if (lockOptions) return;
+        current = index;
+        render();
+    }
+
+    function toggleFlag() {
+        flagged[current] = !flagged[current];
+        updateGridOnly();
+        document.getElementById('flagBtn').classList.toggle('active', flagged[current]);
+        document.getElementById('flagBtn').innerHTML = flagged[current] ? '🚩 Ditandai' : '🚩 Tandai';
+    }
+
+    function nextQ() { if (!lockOptions && current < 9) { current++; render(); } }
+    function prevQ() { if (!lockOptions && current > 0) { current--; render(); } }
+
+    function confirmSubmit() {
+        if (quizFinished) return;
+        const unanswered = answers.filter(a => a === null).length;
+        if (unanswered > 0 && !confirm(`⚠️ ${unanswered} soal belum terjawab. Yakin mengumpulkan?`)) return;
+        submitQuiz();
+    }
+
+    function submitQuiz() {
+        if (quizFinished) return;
+        quizFinished = true;
+        clearInterval(interval);
+        document.getElementById('quiz').classList.add('hidden');
+        document.getElementById('result').classList.remove('hidden');
+
+        let score = 0, correct = 0;
+        for (let i = 0; i < 10; i++) {
+            if (answers[i] === questions[i].a) { score += 10; correct++; }
+        }
+        const passed = score >= 70;
+        let html = `
+        <h2>📊 Hasil Kuis</h2>
+        <div class="student-info">👤 ${studentName} | 🏫 ${studentClass}</div>
+        <div class="score-circle ${passed?'':'low'}">${score}</div>
+        <p style="text-align:center">${passed?'🎉 LULUS':'😔 BELUM LULUS'} (KKM 70)</p>
+        <p style="text-align:center">✅ Benar: ${correct} | ❌ Salah: ${10-correct}</p>
+        <hr><h3>📋 Review:</h3>`;
+        questions.forEach((q, i) => {
+            const isCorrect = answers[i] === q.a;
+            html += `
+            <div class="review">
+                <h4>Soal ${i+1} ${flagged[i]?'🚩':''}</h4>
+                <div class="review-question"><b>📝</b> ${q.q}</div>
+                <span class="${isCorrect?'correct':'wrong'}">${isCorrect?'✅ BENAR':'❌ SALAH'}</span><br>
+                <b>Jawaban Anda:</b> ${answers[i]??'<i>Tidak dijawab</i>'}<br>
+                <b>Jawaban Benar:</b> ${q.a}<br>
+                <b>📖 Pembahasan:</b> ${q.e}
+            </div>`;
+        });
+        html += `<div class="btn-row"><button class="btn-primary" onclick="goHome()">🏠 Menu Utama</button></div>`;
+        document.getElementById('result').innerHTML = html;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Kirim data ke Google Sheets
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                nama: studentName,
+                kelas: studentClass,
+                skor: score,
+                benar: correct,
+                salah: 10 - correct
+            })
+        })
+        .then(response => response.text())
+        .then(data => console.log('Data terkirim ke Google Sheet'))
+        .catch(error => console.error('Gagal mengirim:', error));
+    }
+</script>
+</body>
+</html>            padding: 20px 15px;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+        }
         h1 {
             text-align: center;
             color: #0d47a1;
